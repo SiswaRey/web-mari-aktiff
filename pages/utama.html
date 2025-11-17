@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mari Aktif - Navigation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/public/utama.css">
+    <script src="/public/avatarUtils.js"></script>
+</head>
+<body>
+    <komponen navbar></komponen>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Sidebar Profile -->
+        <aside class="sidebar">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar" style="font-size: 36px; font-weight: 600;">
+                        R
+                        <div class="profile-edit-icon" onclick="openEditModal()">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-body">
+                    <div class="profile-name" id="userName">Rayhan Nurindra</div>
+                    <div class="profile-title" id="userNisn">Leader & Public Speaker Since 2023</div>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-label">Koneksi</div>
+                            <div class="stat-value">4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">
+                    <i class="fas fa-bookmark"></i> Item yang disimpan
+                </div>
+                <div id="savedItemsList" style="display: flex; flex-direction: column; gap: 8px;">
+                    <!-- Saved items akan ditampilkan di sini -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Feed -->
+        <main class="feed">
+            <!-- Post Creator -->
+            <div class="post-creator">
+                <div class="post-input-area">
+                    <div class="post-avatar" id="postCreatorAvatar" style="font-size: 20px; font-weight: 600;">
+                        R
+                    </div>
+                    <div class="post-input-wrapper">
+                        <input type="text" class="post-input" placeholder="Mulai buat posting" id="postInputTrigger">
+                    </div>
+                </div>
+                <div class="post-actions">
+                </div>
+            </div>
+
+            <!-- Posts Container -->
+            <div id="postsContainer">
+                <!-- Sample Post -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-author-info">
+                            <div class="post-author-avatar" style="font-size: 20px; font-weight: 600;">
+                                NA
+                            </div>
+                            <div class="post-author-details">
+                                <h3>Nur Muhammad Ainul Yaqin</h3>
+                                <div class="post-author-meta">menyukai ini</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>hampir setiap orang aku tanyain cita-citamu apa, pasti jawabannya</p>
+                        <p>"yaa sebenernya aku pingin bisnis sih" ...selengkapnya</p>
+                    </div>
+                    <div class="post-actions-bar">
+                        <button class="post-action">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>Suka</span>
+                        </button>
+                        <button class="post-action">
+                            <i class="fas fa-comment"></i>
+                            <span>Komentar</span>
+                        </button>
+                        <button class="post-action">
+                            <i class="fas fa-share"></i>
+                            <span>Bagikan</span>
+                        </button>
+                        <button class="post-action">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Kirim</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Profil</h2>
+                <button class="modal-close" onclick="closeEditModal()">×</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Nama</label>
+                <input type="text" class="form-input" id="editName" value="Rayhan Nurindra">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Judul</label>
+                <input type="text" class="form-input" id="editTitle" value="Leader & Public Speaker Since 2023">
+            </div>
+            <button class="btn-primary" onclick="saveProfile()">Simpan</button>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="postModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Buat Postingan</h2>
+                <button class="modal-close" onclick="closePostModal()">×</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Apa yang ingin Anda bagikan?</label>
+                <div style="position: relative;">
+                    <textarea class="form-input" id="postContent" rows="4" placeholder="Tulis sesuatu..."></textarea>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="createPost()">Posting</button>
+        </div>
+    </div>
+
+    <script src="/public/topNavigasi.js"></script>
+    <script src="/public/protected-page.js"></script>
+    <script src="/public/editName.js"></script>
+    <script src="/public/avatarUtils.js"></script>
+    <script src="/public/postingSystem.js"></script>
+    
+    <script>
+        // Load saved competitions dari server (per user)
+        async function loadSavedItems() {
+            const token = localStorage.getItem('authToken');
+            
+            if (!token) {
+                document.getElementById('savedItemsList').innerHTML = '<p style="color: #999; font-size: 13px; padding: 10px 0;">Silakan login untuk melihat item yang disimpan</p>';
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/user/saved-competitions', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                const container = document.getElementById('savedItemsList');
+                
+                if (!data.success || !data.savedCompetitions || data.savedCompetitions.length === 0) {
+                    container.innerHTML = '<p style="color: #999; font-size: 13px; padding: 10px 0;">Belum ada item yang disimpan</p>';
+                    return;
+                }
+                
+                // Fetch competition details untuk logo dan warna
+                const response2 = await fetch('/api/lowongan');
+                const data2 = await response2.json();
+                const competitionsMap = {};
+                
+                if (data2.success && data2.lowongan) {
+                    data2.lowongan.forEach(comp => {
+                        competitionsMap[comp._id] = comp;
+                    });
+                }
+                
+                const colors = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ef4444', '#06b6d4', '#84cc16', '#a855f7'];
+                const icons = ['🎓', '🔬', '📝', '🎨', '💻', '📐', '✍️', '🏆'];
+                
+                container.innerHTML = data.savedCompetitions.map((item, index) => {
+                    const comp = competitionsMap[item.id];
+                    const color = comp ? (colors[(Object.keys(competitionsMap).indexOf(item.id)) % colors.length]) : colors[index % colors.length];
+                    const icon = comp ? icons[(Object.keys(competitionsMap).indexOf(item.id)) % icons.length] : icons[index % icons.length];
+                    
+                    return `
+                        <a href="/lowongan?id=${item.id}" class="sidebar-link" title="${item.title}">
+                            <div style="width: 24px; height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; background: ${color};">
+                                ${icon}
+                            </div>
+                            <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.title}</span>
+                        </a>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error loading saved items:', error);
+                document.getElementById('savedItemsList').innerHTML = '<p style="color: #999; font-size: 13px; padding: 10px 0;">Error memuat item yang disimpan</p>';
+            }
+        }
+        
+        // Update saved items
+        function updateSavedItems() {
+            loadSavedItems();
+        }
+        
+        // Load saat halaman buka
+        document.addEventListener('DOMContentLoaded', loadSavedItems);
+    </script>
+    
+    <script>
+        // Function untuk update avatar
+        function updateAvatarDisplay(userName) {
+            if (!userName || userName === 'User') return;
+            
+            // Update profile avatar
+            const profileAvatar = document.getElementById('profileAvatar');
+            if (profileAvatar) {
+                const initials = getInitials(userName);
+                const color = getAvatarColor(userName);
+                profileAvatar.textContent = initials;
+                profileAvatar.style.backgroundColor = color;
+            }
+            
+            // Update profile header background dengan warna yang sama
+            const profileHeader = document.querySelector('.profile-header');
+            if (profileHeader) {
+                const color = getAvatarColor(userName);
+                profileHeader.style.background = `linear-gradient(135deg, ${color} 0%, ${color} 100%)`;
+            }
+            
+            // Update post creator avatar
+            const postCreatorAvatar = document.getElementById('postCreatorAvatar');
+            if (postCreatorAvatar) {
+                const initials = getInitials(userName);
+                const color = getAvatarColor(userName);
+                postCreatorAvatar.textContent = initials;
+                postCreatorAvatar.style.backgroundColor = color;
+            }
+        }
+        
+        // Initialize avatar dengan inisial
+        document.addEventListener('DOMContentLoaded', function() {
+            // Coba ambil dari localStorage terlebih dahulu, fallback ke HTML element
+            let userName = 'User';
+            
+            try {
+                const currentUser = localStorage.getItem('currentUser');
+                if (currentUser) {
+                    const user = JSON.parse(currentUser);
+                    userName = user.username || 'User';
+                }
+            } catch (e) {
+                // Fallback ke HTML element jika localStorage error
+                userName = document.getElementById('userName').textContent || 'User';
+            }
+            
+            // Jika masih default, ambil dari HTML element
+            if (userName === 'User') {
+                userName = document.getElementById('userName').textContent || 'User';
+            }
+            
+            updateAvatarDisplay(userName);
+            
+            // Observer untuk mendengarkan perubahan pada userName element
+            const userNameElement = document.getElementById('userName');
+            if (userNameElement) {
+                const observer = new MutationObserver(function(mutations) {
+                    mutations.forEach(function(mutation) {
+                        if (mutation.type === 'childList' || mutation.type === 'characterData') {
+                            const newUserName = userNameElement.textContent;
+                            if (newUserName && newUserName !== 'Rayhan Nurindra') { // Ignore default value
+                                updateAvatarDisplay(newUserName);
+                            }
+                        }
+                    });
+                });
+                
+                observer.observe(userNameElement, {
+                    childList: true,
+                    subtree: true,
+                    characterData: true
+                });
+            }
+        });
+    </script>
+    
+    <script src="/public/notification.js"></script>
+</body>
+</html>

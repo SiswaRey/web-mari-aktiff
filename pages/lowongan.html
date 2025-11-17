@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/public/utama.css">
+    <title>Daftar Lomba</title>
+    <link rel="stylesheet" href="/public/lowongan.css">
+</head>
+<body>
+    <komponen navbar></komponen>
+    
+   <!-- Tombol Developer Panel (hanya untuk developer) -->
+<div id="devPanelBtn" style="display: none;">
+    <a href="/developer" class="dev-panel-btn" title="Developer Panel">
+        <i class="fas fa-code"></i>
+        <span>Developer</span>
+    </a>
+</div>
+
+   <!-- Tombol Admin Panel (untuk user biasa) -->
+<div id="adminPanelBtn">
+    <a href="/admin" class="admin-btn" title="Admin Panel">
+        <i class="fas fa-user-shield"></i>
+        <span>Tambah Lomba</span>
+    </a>
+</div>
+
+    <div class="container">
+
+        <!-- Left Panel -->
+        <div class="left-panel" id="leftPanel">
+            <div class="header">
+                <h2>Membuka lomba di jaringan Anda</h2>
+                <p>Lomba yang dipromosikan oleh orang-orang di jaringan Anda</p>
+                <p class="results-count" id="resultsCount">5 hasil</p>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <h3>Filter Kategori Lomba</h3>
+                <div class="filter-chips" id="filterChips">
+                    <!-- Chips akan di-generate dari JavaScript -->
+                </div>
+            </div>
+
+            <div class="competition-list" id="competitionList"></div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel" id="rightPanel">
+            <div class="detail-header">
+                <div class="detail-header-left">
+                    <div class="logo" id="detailLogo" style="background: #3b82f6;">🎨</div>
+                    <div>
+                        <strong id="detailOrganizer">Universitas Indonesia</strong>
+                    </div>
+                </div>
+                <div>
+                    <button class="icon-btn">↗</button>
+                    <button class="icon-btn">⋯</button>
+                </div>
+            </div>
+
+            <div class="detail-content">
+                <h1 class="detail-title" id="detailTitle">Lomba Desain Poster Nasional</h1>
+                
+                <div class="detail-meta">
+                    <span id="detailLocation">Jakarta (Online)</span> • 
+                    <span id="detailDeadline">2 minggu yang lalu</span> • 
+                    <span id="detailApplicants">150+ peserta</span>
+                </div>
+
+                <p id="detailStatus" style="font-size: 14px; color: #666;"></p>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="applyBtn">📝 Melamar Mudah</button>
+                    <button class="btn btn-secondary" id="saveBtn" onclick="saveCompetition()">💾 Simpan</button>
+                </div>
+
+
+                <div class="recruiter-box" id="recruiterBox" style="display: none;">
+                    <h3>Berkenalan dengan panitia lomba</h3>
+                    <div class="recruiter-info">
+                        <div class="recruiter-left">
+                            <div class="recruiter-avatar"></div>
+                            <div class="recruiter-details">
+                                <h4 id="recruiterName">Dr. Ahmad Fauzi</h4>
+                                <p>• Ke-2</p>
+                                <p id="recruiterTitle">Koordinator Lomba</p>
+                                <p style="font-size: 12px; color: #999;">Penyelenggara lomba • 1 koneksi bersama</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline">Pesan</button>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h3>Tentang lomba ini</h3>
+                    <p><strong>Deskripsi Lomba:</strong></p>
+                    <p id="detailDescription">
+                        Universitas Indonesia adalah salah satu penyelenggara lomba terkemuka di Indonesia yang 
+                        memberdayakan ribuan peserta untuk berkompetisi, belajar, dan berkembang dalam lingkungan 
+                        yang terpercaya. Kami mencari peserta yang kreatif, berorientasi pada detail, dan mampu 
+                        memberikan karya terbaik mereka melalui pengalaman yang bermakna.
+                    </p>
+                    <p><strong>Kategori:</strong> <span id="detailCategory">Desain Grafis</span></p>
+                    <p><strong>Hadiah:</strong> <span id="detailPrize">Total hadiah IDR 15.000.000</span></p>
+                    <p><strong>Persyaratan:</strong></p>
+                    <p id="detailRequirements" style="white-space: pre-wrap; line-height: 1.6;">
+                        Mahasiswa aktif atau fresh graduate
+                        Memiliki portofolio yang relevan
+                        Mampu bekerja dalam tim
+                        Memiliki dedikasi dan komitmen tinggi
+                    </p>
+                    <p style="margin-top: 16px;">
+                        Jika Anda tertarik untuk mengikuti lomba ini dan menunjukkan kemampuan terbaik Anda, 
+                        silakan daftar sekarang!
+                    </p>
+                </div>
+
+                <div class="action-buttons" style="padding-top: 16px; border-top: 1px solid #ddd;">
+                    <button class="btn btn-primary" id="applyBtnBottom">📝 Melamar Mudah</button>
+                    <button class="btn btn-secondary" id="messageBtnBottom">📞 Pesan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/public/topNavigasi.js"></script>
+    <script src="/public/protected-page.js"></script>
+    <script src="/public/categoryConfig.js"></script>
+    <script src="/public/lowongan.js"></script>
+    <script src="/public/notification.js"></script>
+</body>
+</html>

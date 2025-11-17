@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url("/public/backgroundweb.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: CENTER;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-page {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.auth-card {
+    flex: 1;
+    padding: 50px 40px;
+}
+
+.auth-card h1 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.auth-illustration {
+    flex: 1;
+    background: linear-gradient(135deg, #1e5a8c 0%, #2777b9 100%);
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+}
+
+.auth-illustration h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.auth-illustration p {
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+form {
+    margin-top: 30px;
+}
+
+label {
+    display: block;
+    color: #555;
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 20px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #2777b9;
+    box-shadow: 0 0 0 3px rgba(39, 119, 185, 0.1);
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #1e5a8c 0%, #2777b9 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(39, 119, 185, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.muted {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 14px;
+}
+
+.muted a {
+    color: #2777b9;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.muted a:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    background-color: #fee;
+    color: #c33;
+    border: 1px solid #fcc;
+    font-size: 14px;
+}
+
+.alert.hidden {
+    display: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .auth-page {
+        flex-direction: column;
+    }
+    
+    .auth-illustration {
+        order: -1;
+        padding: 30px 20px;
+    }
+    
+    .auth-card {
+        padding: 30px 20px;
+    }
+    
+    .auth-card h1 {
+        font-size: 26px;
+    }
+    
+    .auth-illustration h2 {
+        font-size: 22px;
+    }
+}
